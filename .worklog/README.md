@@ -62,3 +62,27 @@ has an id and at least one commit tagged with `Decision: D<n>` on its last line.
 - **Agent's role:** the agent wrote the adapter. A concurrency test caught two concurrent saves each building their own map; I had the load memoised behind one shared promise.
 - **Commits:** `pending`
 - **Looking back:** same for a five-day solo build. SQLite is the first upgrade if this were real.
+
+### D5. OpenAI-compatible client without an SDK, with retries and a JSON-mode fallback
+
+- **When:** day 2
+- **Area:** agent setup
+- **Context:** reviewers may point the service at any provider, and providers disagree about `response_format`. The demo must survive a slow or broken endpoint.
+- **Options considered:** a provider SDK; a small `fetch` wrapper.
+- **Choice:** one POST with `AbortSignal.timeout`, retries on timeout/429/5xx, `response_format` dropped automatically on a 400, errors surfaced as `LlmError` codes.
+- **Why:** no dependency, and the fallback can branch on a code instead of a message. Trade-off: no streaming, no tool calls.
+- **Agent's role:** the agent wrote the client. I required explicit failure codes and mocked-fetch tests for the retry and JSON-mode paths.
+- **Commits:** `pending`
+- **Looking back:** same. The failure codes are what made the demo of a broken LLM possible.
+
+### D6. The agent always returns a plan; the fallback is part of the feature
+
+- **When:** day 2
+- **Area:** agent setup
+- **Context:** the brief scores how the agent feature behaves when the LLM call fails.
+- **Options considered:** return 502; return a canned placeholder; validate the model output and fall back to a deterministic planner.
+- **Choice:** Zod schema on the model output; on any error return a rule-based plan with `meta.source`, `meta.errorCode` and latency. No 5xx from a provider failure.
+- **Why:** the learner still gets something usable, and the response tells the truth about where it came from. Trade-off: two producers have to keep returning the same shape.
+- **Agent's role:** the agent implemented both paths. I changed the fallback to pack weeks by a 12-hour budget instead of one phase per week, because a 40-hour "week" was not a plan.
+- **Commits:** `pending`
+- **Looking back:** same. The no-gap case (skip the call entirely) came from reviewing the first outputs.
