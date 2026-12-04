@@ -50,3 +50,15 @@ has an id and at least one commit tagged with `Decision: D<n>` on its last line.
 - **Agent's role:** the agent implemented it. A test caught `chainOf` returning prerequisites after their dependents; I had the traversal fixed to post-order.
 - **Commits:** `pending`
 - **Looking back:** same. The diff is what makes the progress check worth showing.
+
+### D4. JSON file store behind a repository port, atomic writes
+
+- **When:** day 1
+- **Area:** data
+- **Context:** the demo has to keep state between CLI and API runs on a clean machine, with no database and no build tools.
+- **Options considered:** SQLite (native module or `node:sqlite`), Postgres in Docker, a JSON file.
+- **Choice:** one JSON file, writes serialised through a queue and applied with temp file + rename, behind `ProfileRepository`, plus an in-memory adapter for tests.
+- **Why:** zero native build steps and no service to start; the port keeps SQL a later swap. Trade-off: one writer, no queries, whole file in memory.
+- **Agent's role:** the agent wrote the adapter. A concurrency test caught two concurrent saves each building their own map; I had the load memoised behind one shared promise.
+- **Commits:** `pending`
+- **Looking back:** same for a five-day solo build. SQLite is the first upgrade if this were real.
