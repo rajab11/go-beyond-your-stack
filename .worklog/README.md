@@ -14,3 +14,39 @@ has an id and at least one commit tagged with `Decision: D<n>` on its last line.
 | Extensions built, if any | Goal fingerprint plus path diff on every mutation, skill extraction from free text, gated fault injection for demoing the failure path |
 
 ## Decisions
+
+### D1. Keep prerequisite edges apart from the taxonomy tree
+
+- **When:** day 1
+- **Area:** data
+- **Context:** `skills.json` only has `parent_id`, so it says what a skill is part of, not what has to be learned first. A gap needs an order.
+- **Options considered:** infer prerequisites from the tree; keep one hand-curated edge list; ask an LLM for edges at runtime.
+- **Choice:** keep the tree for labels and search, add a reviewed edge list in `src/data/prerequisites.json`.
+- **Why:** taxonomy and order are different relations. A static file is reviewable in one screen, testable, and needs no model at request time. Trade-off: the edges are opinions I have to maintain.
+- **Agent's role:** the agent proposed edges for the 100 starter skills. The loader rejected one id that does not exist (`149`), I removed it and kept the set small enough to read.
+- **Commits:** `pending`
+- **Looking back:** same choice. With more time I would derive edges from a data source and review a diff instead of writing them by hand.
+
+### D2. Levels 0-5, with prerequisites capped at level 2
+
+- **When:** day 1
+- **Area:** domain
+- **Context:** "no experience" and "no record" must not look the same, and a goal must not explode into expert-level prerequisite chains.
+- **Options considered:** binary has/hasn't; 1-5 without a zero; 0-5 with an explicit rule for prerequisites.
+- **Choice:** 0-5 with an explicit 0, prerequisite requirement `min(goal level, 2)`, hours from `max(2, (required - current) * 4)`.
+- **Why:** the level scale keeps the profile honest, the cap keeps the path finite. Trade-off: level 2 is too low for a few chains (for example security work that needs more than foundation SQL).
+- **Agent's role:** the agent implemented the closure. I insisted the cap is a domain constant, not a per-goal field, so every goal behaves the same way.
+- **Commits:** `pending`
+- **Looking back:** same, but I would make the cap a goal-level setting once there is real usage.
+
+### D3. Phases from prerequisite depth, stable step ids, versioned path
+
+- **When:** day 1
+- **Area:** architecture
+- **Context:** the progress check has to say what comes next and what changed. A path regenerated on every read makes any diff meaningless.
+- **Options considered:** return a fresh list each time; persist a plan the user edits by hand; derive the path from the graph and version it.
+- **Choice:** derive it. Phase = longest remaining prerequisite chain + 1, step id = `step-<skillId>`, path carries `version` and a goal fingerprint.
+- **Why:** a derived path cannot drift from the graph, and stable ids make `added`/`removed` trustworthy. Trade-off: a manual reordering is impossible by design.
+- **Agent's role:** the agent implemented it. A test caught `chainOf` returning prerequisites after their dependents; I had the traversal fixed to post-order.
+- **Commits:** `pending`
+- **Looking back:** same. The diff is what makes the progress check worth showing.
