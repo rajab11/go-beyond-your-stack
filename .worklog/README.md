@@ -110,3 +110,22 @@ has an id and at least one commit tagged with `Decision: D<n>` on its last line.
 - **Agent's role:** the agent wrote the routes. I removed business rules that had crept into handlers and moved the fault-injection guard into the route options.
 - **Commits:** `pending`
 - **Looking back:** same; a generated OpenAPI file would be the next step.
+
+### D9. The CLI is a second adapter over the same service
+
+- **When:** day 3
+- **Area:** interface
+- **Context:** the demo video needs a fast, readable interface, and duplicating logic in a CLI would drift from the API.
+- **Options considered:** a CLI that calls the HTTP API; a CLI that imports the service context.
+- **Choice:** the CLI calls `createAppContext` and the same service, defaults to the most recently updated profile, and prints phases and diffs; `--json` gives the raw object.
+- **Why:** no server needed for the demo and one source of truth. Trade-off: the CLI cannot be used to test the HTTP layer, which the API tests cover instead.
+- **Agent's role:** the agent wrote the formatting. I asked for phase grouping, `can start now` markers and the diff line on every mutation.
+- **Commits:** `pending`
+- **Looking back:** same. If the API had needed to be the only entry point, the CLI would call it over HTTP.
+
+## Anything else
+
+- Known limitation: the JSON store is single-writer and keeps everything in memory.
+- The prerequisite edges are curated, and that is the main thing I would want a domain reviewer to look at.
+- Shortcut taken because of the window: no auth, no pagination, no OpenAPI file.
+- Next: swap the repository port for SQLite, derive prerequisite edges from data, and add a weekly check-in reminder on top of the agent plan.
