@@ -1,0 +1,30 @@
+{
+  "name": "go-beyond-your-stack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Skill-gap driven learning path service built in TypeScript (Node.js)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "api": "tsx src/api/main.ts",
+    "dev": "tsx watch src/api/main.ts",
+    "cli": "tsx src/cli/main.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run test",
+    "session:export": "node tools/export-session.mjs"
+  },
+  "dependencies": {
+    "fastify": "^5.12.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
