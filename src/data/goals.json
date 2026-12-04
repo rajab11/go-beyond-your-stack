@@ -1,0 +1,134 @@
+{
+  "roles": [
+    {
+      "id": "data-engineer",
+      "title": "Data Engineer",
+      "targets": [
+        { "skillId": 92, "requiredLevel": 4 },
+        { "skillId": 14, "requiredLevel": 4 },
+        { "skillId": 75, "requiredLevel": 3 },
+        { "skillId": 179, "requiredLevel": 4 },
+        { "skillId": 315, "requiredLevel": 3 },
+        { "skillId": 13, "requiredLevel": 3 },
+        { "skillId": 233, "requiredLevel": 3 },
+        { "skillId": 17, "requiredLevel": 3 }
+      ]
+    },
+    {
+      "id": "backend-node",
+      "title": "Backend Engineer (Node.js)",
+      "targets": [
+        { "skillId": 7, "requiredLevel": 4 },
+        { "skillId": 26, "requiredLevel": 4 },
+        { "skillId": 33, "requiredLevel": 4 },
+        { "skillId": 49, "requiredLevel": 3 },
+        { "skillId": 377, "requiredLevel": 4 },
+        { "skillId": 14, "requiredLevel": 3 },
+        { "skillId": 13, "requiredLevel": 3 },
+        { "skillId": 233, "requiredLevel": 3 },
+        { "skillId": 452, "requiredLevel": 3 }
+      ]
+    },
+    {
+      "id": "frontend-react",
+      "title": "Frontend Engineer (React)",
+      "targets": [
+        { "skillId": 21, "requiredLevel": 3 },
+        { "skillId": 22, "requiredLevel": 3 },
+        { "skillId": 7, "requiredLevel": 4 },
+        { "skillId": 26, "requiredLevel": 3 },
+        { "skillId": 9, "requiredLevel": 4 },
+        { "skillId": 113, "requiredLevel": 3 },
+        { "skillId": 452, "requiredLevel": 3 },
+        { "skillId": 233, "requiredLevel": 3 }
+      ]
+    },
+    {
+      "id": "devops",
+      "title": "DevOps Engineer",
+      "targets": [
+        { "skillId": 204, "requiredLevel": 4 },
+        { "skillId": 13, "requiredLevel": 4 },
+        { "skillId": 88, "requiredLevel": 3 },
+        { "skillId": 152, "requiredLevel": 3 },
+        { "skillId": 17, "requiredLevel": 3 },
+        { "skillId": 1183, "requiredLevel": 3 },
+        { "skillId": 97, "requiredLevel": 3 },
+        { "skillId": 134, "requiredLevel": 2 }
+      ]
+    },
+    {
+      "id": "ai-engineer",
+      "title": "AI Engineer",
+      "targets": [
+        { "skillId": 75, "requiredLevel": 4 },
+        { "skillId": 558, "requiredLevel": 4 },
+        { "skillId": 559, "requiredLevel": 4 },
+        { "skillId": 1319, "requiredLevel": 3 },
+        { "skillId": 612, "requiredLevel": 3 },
+        { "skillId": 430, "requiredLevel": 3 },
+        { "skillId": 13, "requiredLevel": 2 }
+      ]
+    },
+    {
+      "id": "php-laravel",
+      "title": "PHP Engineer (Laravel)",
+      "targets": [
+        { "skillId": 1, "requiredLevel": 4 },
+        { "skillId": 4, "requiredLevel": 4 },
+        { "skillId": 5, "requiredLevel": 3 },
+        { "skillId": 377, "requiredLevel": 3 },
+        { "skillId": 233, "requiredLevel": 3 },
+        { "skillId": 13, "requiredLevel": 2 }
+      ]
+    }
+  ],
+  "stacks": [
+    {
+      "id": "typescript-node",
+      "title": "TypeScript (Node.js)",
+      "targets": [
+        { "skillId": 26, "requiredLevel": 3 },
+        { "skillId": 33, "requiredLevel": 3 },
+        { "skillId": 377, "requiredLevel": 2 },
+        { "skillId": 452, "requiredLevel": 2 },
+        { "skillId": 233, "requiredLevel": 2 }
+      ]
+    },
+    {
+      "id": "php",
+      "title": "PHP",
+      "targets": [
+        { "skillId": 1, "requiredLevel": 3 },
+        { "skillId": 5, "requiredLevel": 2 },
+        { "skillId": 377, "requiredLevel": 2 },
+        { "skillId": 233, "requiredLevel": 2 }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "support-triage-agent",
+      "title": "Project: support triage agent",
+      "targets": [
+        { "skillId": 26, "requiredLevel": 3 },
+        { "skillId": 558, "requiredLevel": 3 },
+        { "skillId": 559, "requiredLevel": 3 },
+        { "skillId": 1319, "requiredLevel": 3 },
+        { "skillId": 14, "requiredLevel": 2 },
+        { "skillId": 13, "requiredLevel": 2 }
+      ]
+    },
+    {
+      "id": "csv-to-warehouse",
+      "title": "Project: CSV to warehouse pipeline",
+      "targets": [
+        { "skillId": 92, "requiredLevel": 4 },
+        { "skillId": 14, "requiredLevel": 4 },
+        { "skillId": 173, "requiredLevel": 3 },
+        { "skillId": 179, "requiredLevel": 4 },
+        { "skillId": 13, "requiredLevel": 2 }
+      ]
+    }
+  ]
+}
