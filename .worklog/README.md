@@ -98,3 +98,15 @@ has an id and at least one commit tagged with `Decision: D<n>` on its last line.
 - **Agent's role:** the agent implemented it. I rejected an earlier shape where each route recomputed its own gap and could disagree with the next one.
 - **Commits:** `pending`
 - **Looking back:** same. Caching is a graph-size problem, not a correctness one.
+
+### D8. Fastify + Zod, thin routes, one error envelope
+
+- **When:** day 3
+- **Area:** interface
+- **Context:** the API needs validation that is visible in the code and errors that a demo can show without reading a stack trace.
+- **Options considered:** Express with manual checks; Fastify with JSON schema; Fastify with Zod.
+- **Choice:** Fastify 5, Zod schemas parsed in one helper, `AppError` mapped to `{"error":{"code","message","details"}}`.
+- **Why:** schemas are the single source for input rules and types, and routes stay thin enough to review. Trade-off: one more layer between the request and the service.
+- **Agent's role:** the agent wrote the routes. I removed business rules that had crept into handlers and moved the fault-injection guard into the route options.
+- **Commits:** `pending`
+- **Looking back:** same; a generated OpenAPI file would be the next step.
