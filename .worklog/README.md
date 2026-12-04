@@ -86,3 +86,15 @@ has an id and at least one commit tagged with `Decision: D<n>` on its last line.
 - **Agent's role:** the agent implemented both paths. I changed the fallback to pack weeks by a 12-hour budget instead of one phase per week, because a 40-hour "week" was not a plan.
 - **Commits:** `pending`
 - **Looking back:** same. The no-gap case (skip the call entirely) came from reviewing the first outputs.
+
+### D7. Every mutation rebuilds the gap and the path, and returns the diff
+
+- **When:** day 2
+- **Area:** architecture
+- **Context:** "what comes next" and "what happens if the path changes" must be answered the same way from the API, the CLI and the tests.
+- **Options considered:** compute on demand in each endpoint; store a mutable plan; one funnel that recomputes and diffs.
+- **Choice:** a single `#mutate` in `LearningService`; every mutation returns `{profile, gap, path, changes}`.
+- **Why:** one code path, one place to test, and no caller can receive a stale path. Trade-off: each write runs the whole closure again, which is fine at 100 skills.
+- **Agent's role:** the agent implemented it. I rejected an earlier shape where each route recomputed its own gap and could disagree with the next one.
+- **Commits:** `pending`
+- **Looking back:** same. Caching is a graph-size problem, not a correctness one.
