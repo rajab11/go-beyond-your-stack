@@ -84,5 +84,5 @@ _(link to a recording, up to 3 minutes, screen recording only)_
   command.
 - `docs/demo-script.md` is the recording plan.
 - `.worklog/README.md` links decisions to commits with `Decision: D<n>` trailers.
-- `AGENTS.md` is the agent configuration used while building the project, and
-  `.opencode/sessions/` holds the scrubbed session log.
+- `AGENTS.md` is the agent configuration used while building the project; the
+  assistant's session logs are kept out of the repository on purpose.
