@@ -72,7 +72,7 @@ TypeScript (Node.js)
 
 ## Repository
 
-https://github.com/<account>/go-beyond-your-stack
+https://github.com/rajab11/go-beyond-your-stack
 
 ## Demo video
 
